@@ -3,5 +3,5 @@
 
 void print_message(void)
 {
-    printf("Hello from shared library!\n");
+    printf("Hello from a shared library!\n");
 }
