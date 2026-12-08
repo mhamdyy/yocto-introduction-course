@@ -1,0 +1,9 @@
+mkdir -p build
+mkdir -p build/obj
+aarch64-linux-gcc -Wall -Wextra -fPIC -c main.c -o build/obj/main.o
+mkdir -p build
+mkdir -p build/obj
+aarch64-linux-gcc -Wall -Wextra -fPIC -c message.c -o build/obj/message.o
+mkdir -p build/lib
+aarch64-linux-gcc build/obj/message.o -shared -o build/lib/libmessage.so
+aarch64-linux-gcc build/obj/main.o -Lbuild/lib -lmessage -o build/hello
