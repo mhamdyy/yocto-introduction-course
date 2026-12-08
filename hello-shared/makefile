@@ -9,7 +9,7 @@ libmessage.so: message.o
 	$(CROSS_COMPILE) $(OBJ)/message.o -shared -o $(LIB)/libmessage.so
 
 all: main.o libmessage.so
-	$(CROSS_COMPILE) $(OBJ)/main.o -L$(LIB) -lmessage -o $(OUT)/hello
+	$(CROSS_COMPILE) $(OBJ)/main.o -L$(LIB) -lmessage -Wl,-rpath,'$$ORIGIN/lib' -o $(OUT)/hello
 
 message.o: message.c message.h
 	mkdir -p $(OUT)
