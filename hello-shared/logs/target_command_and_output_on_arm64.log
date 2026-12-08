@@ -1,0 +1,14 @@
+$ ssh user@rpi4
+user@rpi's password: 
+Linux rpi 6.18.34+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.34-1+rpt1 (2026-06-09) aarch64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+Last login: Tue Dec  8 23:30:58 2026 from 192.168.10.74
+user@rpi:~ $ cd yocto-intro/l1-homework/
+user@rpi:~/yocto-intro/l1-homework $ ./hello 
+Hello from a shared library!
