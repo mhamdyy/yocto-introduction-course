@@ -1,8 +1,8 @@
 CROSS_COMPILE ?= aarch64-linux-
 CFLAGS ?= -Wall -Wextra -fPIC
-OBJ = build/obj
-OUT = build
-LIB = build/lib
+OBJ = ../build/obj
+OUT = ../build
+LIB = ../build/lib
 
 all: main.o libmessage.so
 	"$(CROSS_COMPILE)gcc" $(OBJ)/main.o -L$(LIB) -lmessage -Wl,-rpath,'$$ORIGIN/lib' -o $(OUT)/hello
