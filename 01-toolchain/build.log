@@ -4,14 +4,13 @@ Copyright (C) 2023 Free Software Foundation, Inc.
 This is free software; see the source for copying conditions.  There is NO
 warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 
-rm -r -f build
-mkdir -p build
-mkdir -p build/obj
-"aarch64-linux-gcc" -Wall -Wextra -fPIC -c main.c -o build/obj/main.o
-mkdir -p build
-mkdir -p build/obj
-"aarch64-linux-gcc" -Wall -Wextra -fPIC -c message.c -o build/obj/message.o
-mkdir -p build/lib
-"aarch64-linux-gcc" build/obj/message.o -shared -o build/lib/libmessage.so
-"aarch64-linux-gcc" build/obj/main.o -Lbuild/lib -lmessage -Wl,-rpath,'$ORIGIN/lib' -o build/hello
-Build exit status: 0
+rm -r -f ../build
+mkdir -p ../build
+mkdir -p ../build/obj
+"aarch64-linux-gcc" -Wall -Wextra -fPIC -c main.c -o ../build/obj/main.o
+mkdir -p ../build
+mkdir -p ../build/obj
+"aarch64-linux-gcc" -Wall -Wextra -fPIC -c message.c -o ../build/obj/message.o
+mkdir -p ../build/lib
+"aarch64-linux-gcc" ../build/obj/message.o -shared -o ../build/lib/libmessage.so
+"aarch64-linux-gcc" ../build/obj/main.o -L../build/lib -lmessage -Wl,-rpath,'$ORIGIN/lib' -o ../build/hello
