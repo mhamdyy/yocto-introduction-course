@@ -1,18 +1,18 @@
-- Configure U-Boot build for Raspberry Pi 4 model b:
-	make O=build rpi_arm64_defconfig
+# U-Boot Build notes
 
-- Add the path of the cross compiler to the PATH variable:
-	export PATH=$PWD/aarch64--glibc--stable-2024.05-1/bin:$PATH
+- **Configure U-Boot build for Raspberry Pi 4 model b:**
+    - `make O=build rpi_arm64_defconfig`
 
-- Set the cross compiler and the architecture for compiling U-boot:
-	export CROSS_COMPILE=aarch64-linux-
-	export ARCH=arm64
+- **Add the path of the cross compiler to the PATH variable:**
+    - `export PATH=$PWD/aarch64--glibc--stable-2024.05-1/bin:$PATH`
 
-- Compile U-Boot:
-	cd build
-	make -j$(nproc)
+- **Set the cross compiler and the architecture for compiling U-boot:**
+    - `export CROSS_COMPILE=aarch64-linux-`
+    - `export ARCH=arm64`
 
-- Run U-boot in QEMU:
-	qemu-system-aarch64 -M raspi4b -kernel u-boot.bin -dtb arch/arm/dts/bcm2711-rpi-4-b.dtb -display none -serial null -serial mon:stdio
+- **Compile U-Boot:**
+    - `cd build`
+    - `make -j$(nproc)`
 
- 
+- **Run U-boot in QEMU:**
+    - `qemu-system-aarch64 -M raspi4b -kernel u-boot.bin -dtb arch/arm/dts/bcm2711-rpi-4-b.dtb -display none -serial null -serial mon:stdio`
