@@ -21,6 +21,8 @@
 - **In the .config file modify the following line:**
     - `CONFIG_LOCALVERSION` to have the value `-v8-Mohamed_CUSTOM_KERNEL`.
     - `CONFIG_LOCALVERSION` is a configuration symbol where it show the kernel version.
+    - `make -s kernelrelease` is used to print the kernel version before compiling.
+        - The output is `6.18.68-v8-Mohamed_Custom_Build+`
 
 - **Build the kernel image:**
     - `make -j6 Image.gz modules dtbs`
@@ -30,6 +32,8 @@
         - `file arch/arm64/boot/Image`
     - The output is:
         - `Image: Linux kernel ARM64 boot executable Image, little-endian, 4K pages`
+    - To get the sha256sum of the image:
+        - `sha256sum Image > Image.sha256`
 
 - **Deploy to the card:**
     - The card has 2 partitions:
@@ -38,3 +42,11 @@
 
         2- 
 
+- **Create rootfs for Qemu:**
+    - `mkdir -p mnt`
+    - `truncate -s 256M rootfs.ext4`
+    - `mkfs.ext4 -F -L rootfs rootfs.ext4`
+    - `sudo mount -o loop rootfs.ext4 mnt`
+    - `sudo make modules_install INSTALL_MOD_PATH=mnt`
+    - `sudo umount mnt`
+    - `
