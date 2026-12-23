@@ -64,208 +64,207 @@
 [    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
 [    0.000000] arch_timer: cp15 timer running at 62.50MHz (virt).
 [    0.000000] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
-[    0.000334] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
-[    0.039051] Console: colour dummy device 80x25
-[    0.048576] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
-[    0.051609] pid_max: default: 32768 minimum: 301
-[    0.060672] LSM: initializing lsm=capability
-[    0.075152] VFS: Disk quotas dquot_6.6.0
-[    0.076151] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
-[    0.079185] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
-[    0.081116] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
-[    0.289038] rcu: Hierarchical SRCU implementation.
-[    0.289891] rcu: 	Max phase no-delay instances is 1000.
-[    0.319832] EFI services will not be available.
-[    0.323823] smp: Bringing up secondary CPUs ...
-[    0.332543] smp: Brought up 1 node, 1 CPU
-[    0.333229] SMP: Total of 1 processors activated.
-[    0.333932] CPU: All CPU(s) started at EL1
-[    0.335519] CPU features: detected: 32-bit EL0 Support
-[    0.336171] CPU features: detected: 32-bit EL1 Support
-[    0.340438] CPU features: detected: CRC32 instructions
-[    0.343643] CPU features: detected: PMUv3
-[    0.379742] alternatives: applying system-wide alternatives
-[    0.510698] Memory: 2013032K/2097152K available (15040K kernel code, 2450K rwdata, 5144K rodata, 5696K init, 513K bss, 70908K reserved, 8192K cma-reserved)
-[    0.639019] devtmpfs: initialized
-[    0.748711] Enabled cp15_barrier support
-[    0.749846] Enabled setend support
-[    0.767429] posixtimers hash table entries: 512 (order: 1, 8192 bytes, linear)
-[    0.770421] futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
-[    0.783277] 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
-[    0.784401] 0 pages in range for non-PLT usage
-[    0.784692] 517008 pages in range for PLT usage
-[    0.800852] pinctrl core: initialized pinctrl subsystem
-[    0.841604] DMI not present or invalid.
-[    0.912277] NET: Registered PF_NETLINK/PF_ROUTE protocol family
-[    0.975501] DMA: preallocated 256 KiB GFP_KERNEL pool for atomic allocations
-[    0.982608] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
-[    0.991402] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
-[    0.993674] audit: initializing netlink subsys (disabled)
-[    1.004162] audit: type=2000 audit(0.788:1): state=initialized audit_enabled=0 res=1
-[    1.025732] thermal_sys: Registered thermal governor 'step_wise'
-[    1.027355] cpuidle: using governor menu
-[    1.033938] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
-[    1.036785] ASID allocator initialised with 32768 entries
-[    1.045670] Serial: AMBA PL011 UART driver
-[    1.242588] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
-[    1.255455] printk: console [ttyAMA0] enabled
-[    1.255455] printk: console [ttyAMA0] enabled
-[    1.411376] iommu: Default domain type: Translated
-[    1.411376] iommu: Default domain type: Translated
-[    1.412749] iommu: DMA domain TLB invalidation policy: strict mode
-[    1.412749] iommu: DMA domain TLB invalidation policy: strict mode
-[    1.430514] SCSI subsystem initialized
-[    1.430514] SCSI subsystem initialized
-[    1.454268] usbcore: registered new interface driver usbfs
-[    1.454268] usbcore: registered new interface driver usbfs
-[    1.457158] usbcore: registered new interface driver hub
-[    1.457158] usbcore: registered new interface driver hub
-[    1.463382] usbcore: registered new device driver usb
-[    1.463382] usbcore: registered new device driver usb
-[    1.474813] pps_core: LinuxPPS API ver. 1 registered
-[    1.474813] pps_core: LinuxPPS API ver. 1 registered
-[    1.484870] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
-[    1.484870] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
-[    1.487383] PTP clock support registered
-[    1.487383] PTP clock support registered
-[    1.635161] vgaarb: loaded
-[    1.635161] vgaarb: loaded
-[    1.660458] clocksource: Switched to clocksource arch_sys_counter
-[    1.660458] clocksource: Switched to clocksource arch_sys_counter
-[    2.048356] NET: Registered PF_INET protocol family
-[    2.048356] NET: Registered PF_INET protocol family
-[    2.061558] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
-[    2.061558] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
-[    2.156349] tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
-[    2.156349] tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
-[    2.158591] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
-[    2.158591] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
-[    2.168379] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
-[    2.168379] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
-[    2.171080] TCP bind hash table entries: 16384 (order: 7, 524288 bytes, linear)
-[    2.171080] TCP bind hash table entries: 16384 (order: 7, 524288 bytes, linear)
-[    2.177532] TCP: Hash tables configured (established 16384 bind 16384)
-[    2.177532] TCP: Hash tables configured (established 16384 bind 16384)
-[    2.195071] MPTCP token hash table entries: 2048 (order: 4, 49152 bytes, linear)
-[    2.195071] MPTCP token hash table entries: 2048 (order: 4, 49152 bytes, linear)
-[    2.205643] UDP hash table entries: 1024 (order: 4, 65536 bytes, linear)
-[    2.205643] UDP hash table entries: 1024 (order: 4, 65536 bytes, linear)
-[    2.212898] UDP-Lite hash table entries: 1024 (order: 4, 65536 bytes, linear)
-[    2.212898] UDP-Lite hash table entries: 1024 (order: 4, 65536 bytes, linear)
-[    2.229898] NET: Registered PF_UNIX/PF_LOCAL protocol family
-[    2.229898] NET: Registered PF_UNIX/PF_LOCAL protocol family
-[    2.261613] RPC: Registered named UNIX socket transport module.
-[    2.261613] RPC: Registered named UNIX socket transport module.
-[    2.263231] RPC: Registered udp transport module.
-[    2.263231] RPC: Registered udp transport module.
-[    2.268263] RPC: Registered tcp transport module.
-[    2.268263] RPC: Registered tcp transport module.
-[    2.269463] RPC: Registered tcp-with-tls transport module.
-[    2.269463] RPC: Registered tcp-with-tls transport module.
-[    2.270694] RPC: Registered tcp NFSv4.1 backchannel transport module.
-[    2.270694] RPC: Registered tcp NFSv4.1 backchannel transport module.
-[    2.276839] PCI: CLS 0 bytes, default 64
-[    2.276839] PCI: CLS 0 bytes, default 64
-[    2.290780] kvm [1]: HYP mode not available
-[    2.290780] kvm [1]: HYP mode not available
-[    2.346935] Trying to unpack rootfs image as initramfs...
-[    2.346935] Trying to unpack rootfs image as initramfs...
-[    2.830335] Freeing initrd memory: 584K
-[    2.830335] Freeing initrd memory: 584K
-[    6.782769] Initialise system trusted keyrings
-[    6.782769] Initialise system trusted keyrings
-[    6.801664] workingset: timestamp_bits=42 max_order=19 bucket_order=0
-[    6.801664] workingset: timestamp_bits=42 max_order=19 bucket_order=0
-[    6.843869] NFS: Registering the id_resolver key type
-[    6.843869] NFS: Registering the id_resolver key type
-[    6.849837] Key type id_resolver registered
-[    6.849837] Key type id_resolver registered
-[    6.851076] Key type id_legacy registered
-[    6.851076] Key type id_legacy registered
-[    6.861712] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
-[    6.861712] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
-[    6.863786] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
-[    6.863786] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
-[    6.898127] Key type asymmetric registered
-[    6.898127] Key type asymmetric registered
-[    6.899528] Asymmetric key parser 'x509' registered
-[    6.899528] Asymmetric key parser 'x509' registered
-[    6.902179] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 246)
-[    6.902179] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 246)
-[    6.907549] io scheduler mq-deadline registered
-[    6.907549] io scheduler mq-deadline registered
-[    6.910516] io scheduler kyber registered
-[    6.910516] io scheduler kyber registered
-[    6.913565] io scheduler bfq registered
-[    6.913565] io scheduler bfq registered
-[    6.938967] ledtrig-cpu: registered to indicate activity on CPUs
-[    6.938967] ledtrig-cpu: registered to indicate activity on CPUs
-[    7.188786] vc-mem: phys_addr:0x00000000 mem_base=0x00000000 mem_size:0x00000000(0 MiB)
-[    7.188786] vc-mem: phys_addr:0x00000000 mem_base=0x00000000 mem_size:0x00000000(0 MiB)
-[    7.519331] brd: module loaded
-[    7.519331] brd: module loaded
-[    7.636943] loop: module loaded
-[    7.636943] loop: module loaded
-[    7.658707] Loading iSCSI transport class v2.0-870.
-[    7.658707] Loading iSCSI transport class v2.0-870.
-[    7.737783] usbcore: registered new interface driver lan78xx
-[    7.737783] usbcore: registered new interface driver lan78xx
-[    7.740210] usbcore: registered new interface driver smsc95xx
-[    7.740210] usbcore: registered new interface driver smsc95xx
-[    7.747462] dwc_otg: version 3.00a 10-AUG-2012 (platform bus)
-[    7.747462] dwc_otg: version 3.00a 10-AUG-2012 (platform bus)
-[    7.773071] usbcore: registered new interface driver uas
-[    7.773071] usbcore: registered new interface driver uas
-[    7.775501] usbcore: registered new interface driver usb-storage
-[    7.775501] usbcore: registered new interface driver usb-storage
-[    7.788890] mousedev: PS/2 mouse device common for all mice
-[    7.788890] mousedev: PS/2 mouse device common for all mice
-[    7.814214] sdhci: Secure Digital Host Controller Interface driver
-[    7.814214] sdhci: Secure Digital Host Controller Interface driver
-[    7.815736] sdhci: Copyright(c) Pierre Ossman
-[    7.815736] sdhci: Copyright(c) Pierre Ossman
-[    7.819468] sdhci-pltfm: SDHCI platform and OF driver helper
-[    7.819468] sdhci-pltfm: SDHCI platform and OF driver helper
-[    7.827218] hid: raw HID events driver (C) Jiri Kosina
-[    7.827218] hid: raw HID events driver (C) Jiri Kosina
-[    7.832547] usbcore: registered new interface driver usbhid
-[    7.832547] usbcore: registered new interface driver usbhid
-[    7.834046] usbhid: USB HID core driver
-[    7.834046] usbhid: USB HID core driver
-[    7.863411] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 (0,8000003f) counters available
-[    7.863411] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 (0,8000003f) counters available
-[    7.878216] NET: Registered PF_PACKET protocol family
-[    7.878216] NET: Registered PF_PACKET protocol family
-[    7.886828] Key type dns_resolver registered
-[    7.886828] Key type dns_resolver registered
-[    8.370224] registered taskstats version 1
-[    8.370224] registered taskstats version 1
-[    8.378654] Loading compiled-in X.509 certificates
-[    8.378654] Loading compiled-in X.509 certificates
-[    8.548613] Demotion targets for Node 0: null
-[    8.548613] Demotion targets for Node 0: null
-[    8.555387] Key type .fscrypt registered
-[    8.555387] Key type .fscrypt registered
-[    8.557236] Key type fscrypt-provisioning registered
-[    8.557236] Key type fscrypt-provisioning registered
-[    8.577136] of_cfs_init
-[    8.577136] of_cfs_init
-[    8.583369] of_cfs_init: OK
-[    8.583369] of_cfs_init: OK
-[    8.610555] clk: Disabling unused clocks
-[    8.610555] clk: Disabling unused clocks
-[    8.612650] PM: genpd: Disabling unused power domains
-[    8.612650] PM: genpd: Disabling unused power domains
-[    9.380043] Freeing unused kernel memory: 5696K
-[    9.380043] Freeing unused kernel memory: 5696K
-[    9.386525] Run /init as init process
-[    9.386525] Run /init as init process
---install: applet not found
+[    0.000314] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+[    0.037010] Console: colour dummy device 80x25
+[    0.046019] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+[    0.048694] pid_max: default: 32768 minimum: 301
+[    0.057938] LSM: initializing lsm=capability
+[    0.070387] VFS: Disk quotas dquot_6.6.0
+[    0.071371] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.073957] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.075904] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.275044] rcu: Hierarchical SRCU implementation.
+[    0.275910] rcu: 	Max phase no-delay instances is 1000.
+[    0.304742] EFI services will not be available.
+[    0.309099] smp: Bringing up secondary CPUs ...
+[    0.324721] smp: Brought up 1 node, 1 CPU
+[    0.325412] SMP: Total of 1 processors activated.
+[    0.326139] CPU: All CPU(s) started at EL1
+[    0.328502] CPU features: detected: 32-bit EL0 Support
+[    0.329250] CPU features: detected: 32-bit EL1 Support
+[    0.331095] CPU features: detected: CRC32 instructions
+[    0.335301] CPU features: detected: PMUv3
+[    0.374671] alternatives: applying system-wide alternatives
+[    0.499296] Memory: 2013032K/2097152K available (15040K kernel code, 2450K rwdata, 5144K rodata, 5696K init, 513K bss, 70908K reserved, 8192K cma-reserved)
+[    0.622395] devtmpfs: initialized
+[    0.739973] Enabled cp15_barrier support
+[    0.740995] Enabled setend support
+[    0.758508] posixtimers hash table entries: 512 (order: 1, 8192 bytes, linear)
+[    0.761617] futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+[    0.773760] 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+[    0.775100] 0 pages in range for non-PLT usage
+[    0.775375] 517008 pages in range for PLT usage
+[    0.792866] pinctrl core: initialized pinctrl subsystem
+[    0.835602] DMI not present or invalid.
+[    0.910146] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.971531] DMA: preallocated 256 KiB GFP_KERNEL pool for atomic allocations
+[    0.978685] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.987708] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.991177] audit: initializing netlink subsys (disabled)
+[    1.007736] audit: type=2000 audit(0.808:1): state=initialized audit_enabled=0 res=1
+[    1.024406] thermal_sys: Registered thermal governor 'step_wise'
+[    1.026264] cpuidle: using governor menu
+[    1.032175] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    1.035304] ASID allocator initialised with 32768 entries
+[    1.043326] Serial: AMBA PL011 UART driver
+[    1.225095] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
+[    1.234315] printk: console [ttyAMA0] enabled
+[    1.234315] printk: console [ttyAMA0] enabled
+[    1.368886] iommu: Default domain type: Translated
+[    1.368886] iommu: Default domain type: Translated
+[    1.374288] iommu: DMA domain TLB invalidation policy: strict mode
+[    1.374288] iommu: DMA domain TLB invalidation policy: strict mode
+[    1.388566] SCSI subsystem initialized
+[    1.388566] SCSI subsystem initialized
+[    1.408526] usbcore: registered new interface driver usbfs
+[    1.408526] usbcore: registered new interface driver usbfs
+[    1.416022] usbcore: registered new interface driver hub
+[    1.416022] usbcore: registered new interface driver hub
+[    1.417963] usbcore: registered new device driver usb
+[    1.417963] usbcore: registered new device driver usb
+[    1.436400] pps_core: LinuxPPS API ver. 1 registered
+[    1.436400] pps_core: LinuxPPS API ver. 1 registered
+[    1.437662] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    1.437662] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    1.439939] PTP clock support registered
+[    1.439939] PTP clock support registered
+[    1.579275] vgaarb: loaded
+[    1.579275] vgaarb: loaded
+[    1.600959] clocksource: Switched to clocksource arch_sys_counter
+[    1.600959] clocksource: Switched to clocksource arch_sys_counter
+[    1.874624] NET: Registered PF_INET protocol family
+[    1.874624] NET: Registered PF_INET protocol family
+[    1.887206] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    1.887206] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    1.987929] tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    1.987929] tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    1.990228] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    1.990228] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    1.998150] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    1.998150] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    2.008911] TCP bind hash table entries: 16384 (order: 7, 524288 bytes, linear)
+[    2.008911] TCP bind hash table entries: 16384 (order: 7, 524288 bytes, linear)
+[    2.017240] TCP: Hash tables configured (established 16384 bind 16384)
+[    2.017240] TCP: Hash tables configured (established 16384 bind 16384)
+[    2.035366] MPTCP token hash table entries: 2048 (order: 4, 49152 bytes, linear)
+[    2.035366] MPTCP token hash table entries: 2048 (order: 4, 49152 bytes, linear)
+[    2.042774] UDP hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    2.042774] UDP hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    2.052951] UDP-Lite hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    2.052951] UDP-Lite hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    2.070129] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    2.070129] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    2.104033] RPC: Registered named UNIX socket transport module.
+[    2.104033] RPC: Registered named UNIX socket transport module.
+[    2.105639] RPC: Registered udp transport module.
+[    2.105639] RPC: Registered udp transport module.
+[    2.106760] RPC: Registered tcp transport module.
+[    2.106760] RPC: Registered tcp transport module.
+[    2.115655] RPC: Registered tcp-with-tls transport module.
+[    2.115655] RPC: Registered tcp-with-tls transport module.
+[    2.116942] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    2.116942] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    2.119127] PCI: CLS 0 bytes, default 64
+[    2.119127] PCI: CLS 0 bytes, default 64
+[    2.136121] kvm [1]: HYP mode not available
+[    2.136121] kvm [1]: HYP mode not available
+[    2.182993] Trying to unpack rootfs image as initramfs...
+[    2.182993] Trying to unpack rootfs image as initramfs...
+[    2.666521] Freeing initrd memory: 584K
+[    2.666521] Freeing initrd memory: 584K
+[    6.592666] Initialise system trusted keyrings
+[    6.592666] Initialise system trusted keyrings
+[    6.610893] workingset: timestamp_bits=42 max_order=19 bucket_order=0
+[    6.610893] workingset: timestamp_bits=42 max_order=19 bucket_order=0
+[    6.659773] NFS: Registering the id_resolver key type
+[    6.659773] NFS: Registering the id_resolver key type
+[    6.662658] Key type id_resolver registered
+[    6.662658] Key type id_resolver registered
+[    6.667836] Key type id_legacy registered
+[    6.667836] Key type id_legacy registered
+[    6.670342] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    6.670342] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    6.680065] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    6.680065] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    6.707825] Key type asymmetric registered
+[    6.707825] Key type asymmetric registered
+[    6.709239] Asymmetric key parser 'x509' registered
+[    6.709239] Asymmetric key parser 'x509' registered
+[    6.711895] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 246)
+[    6.711895] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 246)
+[    6.717569] io scheduler mq-deadline registered
+[    6.717569] io scheduler mq-deadline registered
+[    6.719025] io scheduler kyber registered
+[    6.719025] io scheduler kyber registered
+[    6.721611] io scheduler bfq registered
+[    6.721611] io scheduler bfq registered
+[    6.746073] ledtrig-cpu: registered to indicate activity on CPUs
+[    6.746073] ledtrig-cpu: registered to indicate activity on CPUs
+[    6.962362] vc-mem: phys_addr:0x00000000 mem_base=0x00000000 mem_size:0x00000000(0 MiB)
+[    6.962362] vc-mem: phys_addr:0x00000000 mem_base=0x00000000 mem_size:0x00000000(0 MiB)
+[    7.257652] brd: module loaded
+[    7.257652] brd: module loaded
+[    7.348048] loop: module loaded
+[    7.348048] loop: module loaded
+[    7.362971] Loading iSCSI transport class v2.0-870.
+[    7.362971] Loading iSCSI transport class v2.0-870.
+[    7.421576] usbcore: registered new interface driver lan78xx
+[    7.421576] usbcore: registered new interface driver lan78xx
+[    7.423827] usbcore: registered new interface driver smsc95xx
+[    7.423827] usbcore: registered new interface driver smsc95xx
+[    7.430139] dwc_otg: version 3.00a 10-AUG-2012 (platform bus)
+[    7.430139] dwc_otg: version 3.00a 10-AUG-2012 (platform bus)
+[    7.449146] usbcore: registered new interface driver uas
+[    7.449146] usbcore: registered new interface driver uas
+[    7.452096] usbcore: registered new interface driver usb-storage
+[    7.452096] usbcore: registered new interface driver usb-storage
+[    7.462116] mousedev: PS/2 mouse device common for all mice
+[    7.462116] mousedev: PS/2 mouse device common for all mice
+[    7.486220] sdhci: Secure Digital Host Controller Interface driver
+[    7.486220] sdhci: Secure Digital Host Controller Interface driver
+[    7.488078] sdhci: Copyright(c) Pierre Ossman
+[    7.488078] sdhci: Copyright(c) Pierre Ossman
+[    7.490856] sdhci-pltfm: SDHCI platform and OF driver helper
+[    7.490856] sdhci-pltfm: SDHCI platform and OF driver helper
+[    7.497882] hid: raw HID events driver (C) Jiri Kosina
+[    7.497882] hid: raw HID events driver (C) Jiri Kosina
+[    7.502200] usbcore: registered new interface driver usbhid
+[    7.502200] usbcore: registered new interface driver usbhid
+[    7.503938] usbhid: USB HID core driver
+[    7.503938] usbhid: USB HID core driver
+[    7.530662] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 (0,8000003f) counters available
+[    7.530662] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 (0,8000003f) counters available
+[    7.544201] NET: Registered PF_PACKET protocol family
+[    7.544201] NET: Registered PF_PACKET protocol family
+[    7.552249] Key type dns_resolver registered
+[    7.552249] Key type dns_resolver registered
+[    7.988457] registered taskstats version 1
+[    7.988457] registered taskstats version 1
+[    8.002204] Loading compiled-in X.509 certificates
+[    8.002204] Loading compiled-in X.509 certificates
+[    8.175372] Demotion targets for Node 0: null
+[    8.175372] Demotion targets for Node 0: null
+[    8.182259] Key type .fscrypt registered
+[    8.182259] Key type .fscrypt registered
+[    8.183401] Key type fscrypt-provisioning registered
+[    8.183401] Key type fscrypt-provisioning registered
+[    8.203226] of_cfs_init
+[    8.203226] of_cfs_init
+[    8.210183] of_cfs_init: OK
+[    8.210183] of_cfs_init: OK
+[    8.237023] clk: Disabling unused clocks
+[    8.237023] clk: Disabling unused clocks
+[    8.239113] PM: genpd: Disabling unused power domains
+[    8.239113] PM: genpd: Disabling unused power domains
+[    8.632862] Freeing unused kernel memory: 5696K
+[    8.632862] Freeing unused kernel memory: 5696K
+[    8.638453] Run /init as init process
+[    8.638453] Run /init as init process
 Booted static BusyBox in QEMU!
 
 
-BusyBox v1.37.0 (2026-12-23 13:00:30 EET) built-in shell (ash)
+BusyBox v1.37.0 (2026-12-23 14:45:58 EET) built-in shell (ash)
 Enter 'help' for a list of built-in commands.
 
 /bin/sh: can't access tty; job control turned off
-# 
+#
