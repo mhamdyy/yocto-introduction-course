@@ -62,41 +62,45 @@ The modules you just built also have to reach the root filesystem. There is a ma
         - `make`
     - Install the binaries into nfsroot folder:
         - `make install`
+        - `cd ..`
     - Create the directory structure and init script:
         - `mkdir -p initramfs/{bin,sbin,etc,proc,sys,usr/bin,usr/sbin}`
         - `cp -a nfsroot/* initramfs/`
-        - create a file name 
-cat << 'EOF' > initramfs/init
-#!/bin/sh
-export PATH=/bin:/sbin:/usr/bin:/usr/sbin
-/bin/busybox --install -s
+        - Create the init file in the path `initramfs/init` with the following contents:
 
-mount -t proc none /proc
-mount -t sysfs none /sys
+                #!/bin/sh
+                export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+                /bin/busybox --install -s
 
-echo "Booted static BusyBox in QEMU!"
-exec /bin/sh
-EOF
+                mount -t proc none /proc
+                mount -t sysfs none /sys
 
+                echo "Booted static BusyBox in QEMU!"
+                exec /bin/sh
 
-chmod +x initramfs/init
+        - Change the init file permissions to be executable:
+            - `chmod +x initramfs/init`
 
-cd initramfs
-find . -print0 | cpio --null -ov --format=newc | gzip -9 > ../initramfs.cpio.gz
-cd ..
+        - Create the initramfs.cpio.gz file:
+            - `cd initramfs`
+            - `find . -print0 | cpio --null -ov --format=newc | gzip -9 > ../initramfs.cpio.gz`
 
-
-
-
-qemu-system-aarch64 -M virt -cpu cortex-a72 -m 2G -nographic -kernel Image -initrd initramfs.cpio.gz --append "console=ttyAMA0 rootwait earlycon keep_bootcon"
+- **Run QEMU Command:**
+    - `qemu-system-aarch64 -M virt -cpu cortex-a72 -m 2G -nographic -kernel Image -initrd initramfs.cpio.gz --append "console=ttyAMA0 rootwait earlycon keep_bootcon"`
 
 
-stretch goal <TODO>
+- **Stretch goal:** <TODO>
 Done on Qemu 
 How much slower was it? Why should the console speed affect boot time at all? <TODO>
 What would you do about it on a production device that must keep its logs? <TODO>
 
-Issues that I faced:
-    - build root compiled without seting cross compile so it gave Kernel Panic
-    - head command was not working
-    - make bcm2711_defconfig before setting the ARCH gave an error that the file don't exist
+- **List Issues that I faced:**
+
+    ***1 - build root compiled without setting cross compile so it gave Kernel Panic***
+    <TODO>
+
+    ***2- head command was not working:***
+    <TODO>
+
+    ***3- make bcm2711_defconfig before setting the ARCH gave an error that the file don't exist***
+    <TODO>
