@@ -1,0 +1,2 @@
+# cat /proc/version 
+Linux version 6.18.68-v8-Mohamed_Custom_Build+ (mohamed@T500) (aarch64-linux-gcc.br_real (Buildroot 2021.11-12449-g1bef613319) 13.3.0, GNU ld (GNU Binutils) 2.41) #1 SMP PREEMPT Sun Dec 20 01:30:12 EET 2026
