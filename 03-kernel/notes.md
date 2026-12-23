@@ -27,6 +27,14 @@
 - **Build the kernel image:**
     - `make -j6 Image.gz modules dtbs`
 
+- **Deliverables produced by Build are:**
+    1- <TODO>
+
+    2- <TODO>
+
+    3- <TODO>
+
+
 - **Verify that image is built for arm64:**
     - To make sure that the image is built for arm64, the following command:
         - `file arch/arm64/boot/Image`
@@ -38,15 +46,57 @@
 - **Deploy to the card:**
     - The card has 2 partitions:
 
-        1- 
+        1- <TODO>
 
-        2- 
+        2- <TODO>
 
-- **Create rootfs for Qemu:**
-    - `mkdir -p mnt`
-    - `truncate -s 256M rootfs.ext4`
-    - `mkfs.ext4 -F -L rootfs rootfs.ext4`
-    - `sudo mount -o loop rootfs.ext4 mnt`
-    - `sudo make modules_install INSTALL_MOD_PATH=mnt`
-    - `sudo umount mnt`
-    - `
+why does the boot partition have to be FAT? <TODO>
+The modules you just built also have to reach the root filesystem. There is a make target for that, and it takes a variable telling it where to install. Find both. <TODO>
+
+- **Create statically linked busybox for Qemu:**
+    - Clone the busybox repo:
+      - `git clone https://git.busybox.net/busybox`
+    - Checkout the latest stable branch:
+        - `git checkout 1_37_stable`
+    - Build it:
+        - `make`
+    - Install the binaries into nfsroot folder:
+        - `make install`
+    - Create the directory structure and init script:
+        - `mkdir -p initramfs/{bin,sbin,etc,proc,sys,usr/bin,usr/sbin}`
+        - `cp -a nfsroot/* initramfs/`
+        - create a file name 
+cat << 'EOF' > initramfs/init
+#!/bin/sh
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+/bin/busybox --install -s
+
+mount -t proc none /proc
+mount -t sysfs none /sys
+
+echo "Booted static BusyBox in QEMU!"
+exec /bin/sh
+EOF
+
+
+chmod +x initramfs/init
+
+cd initramfs
+find . -print0 | cpio --null -ov --format=newc | gzip -9 > ../initramfs.cpio.gz
+cd ..
+
+
+
+
+qemu-system-aarch64 -M virt -cpu cortex-a72 -m 2G -nographic -kernel Image -initrd initramfs.cpio.gz --append "console=ttyAMA0 rootwait earlycon keep_bootcon"
+
+
+stretch goal <TODO>
+Done on Qemu 
+How much slower was it? Why should the console speed affect boot time at all? <TODO>
+What would you do about it on a production device that must keep its logs? <TODO>
+
+Issues that I faced:
+    - build root compiled without seting cross compile so it gave Kernel Panic
+    - head command was not working
+    - make bcm2711_defconfig before setting the ARCH gave an error that the file don't exist
