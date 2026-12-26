@@ -32,4 +32,9 @@
             - `sudo depmod -b ../../../../initramfs/ 6.18.68-v8-Mohamed_Custom_Build+`
 
 - **Make it load at boot with, with your name:**
-    - 
+    - add these lines to init file in initramfs
+modprobe myDriver name="mohamed"
+
+
+it still works
+
