@@ -1,0 +1,33 @@
+$insmod /home/user/myDriver.ko name="mohamed"
+[   53.093091] myDriver: loading out-of-tree module taints kernel.
+[   53.093091] myDriver: loading out-of-tree module taints kernel.
+[   53.127911] myDriver: hello, mohamed!
+[   53.127911] myDriver: hello, mohamed!
+$rmmod myDriver
+[   70.097010] myDriver: goodbye, mohamed!
+[   70.097010] myDriver: goodbye, mohamed!
+$modprobe myDriver name="mohamed"
+[   86.380752] myDriver: hello, mohamed!
+[   86.380752] myDriver: hello, mohamed!
+$rmmod myDriver
+[   91.525148] myDriver: goodbye, mohamed!
+[   91.525148] myDriver: goodbye, mohamed!
+$modprobe myDriver name="mohamed"
+[  101.968213] myDriver: hello, mohamed!
+[  101.968213] myDriver: hello, mohamed!
+$lsmod
+Module                  Size  Used by    Tainted: G  
+myDriver               12288  0 
+$cat /sys/module/myDriver/parameters/name 
+mohamed
+$dmesg | tail -n10
+[   14.445103]     /init
+[   14.445280]   with environment:
+[   14.445474]     HOME=/
+[   14.445650]     TERM=linux
+[   53.093091] myDriver: loading out-of-tree module taints kernel.
+[   53.127911] myDriver: hello, mohamed!
+[   70.097010] myDriver: goodbye, mohamed!
+[   86.380752] myDriver: hello, mohamed!
+[   91.525148] myDriver: goodbye, mohamed!
+[  101.968213] myDriver: hello, mohamed!
