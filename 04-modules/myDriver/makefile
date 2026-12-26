@@ -1,6 +1,6 @@
-obj-m += provided.o
+obj-m += mydriver.o
 
-KDIR ?= $(HOME)/work/rpi-linux
+KDIR ?= $(HOME)/linux-work/raspberrypi-kernel/
 
 all:
 	$(MAKE) -C $(KDIR) M=$(PWD) modules
