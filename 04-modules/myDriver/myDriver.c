@@ -22,6 +22,6 @@ static void __exit provided_exit(void)
 module_init(provided_init);
 module_exit(provided_exit);
 
-//MODULE_LICENSE("GPL");
+MODULE_LICENSE("GPL");
 MODULE_AUTHOR("Mohamed Hamdy");
 MODULE_DESCRIPTION("Course sample module");
