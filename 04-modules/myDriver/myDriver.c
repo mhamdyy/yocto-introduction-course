@@ -8,19 +8,19 @@ static char *name = "world";
 module_param(name, charp, 0644);
 MODULE_PARM_DESC(name, "who to greet");
 
-static int __init provided_init(void)
+static int __init myDriver_init(void)
 {
     pr_info("hello, %s!\n", name);
     return 0;
 }
 
-static void __exit provided_exit(void)
+static void __exit myDriver_exit(void)
 {
     pr_info("goodbye, %s!\n", name);
 }
 
-module_init(provided_init);
-module_exit(provided_exit);
+module_init(myDriver_init);
+module_exit(myDriver_exit);
 
 MODULE_LICENSE("GPL");
 MODULE_AUTHOR("Mohamed Hamdy");
