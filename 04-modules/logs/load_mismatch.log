@@ -1,0 +1,6 @@
+# insmod /home/user/mismatched.ko 
+[   25.431304] provided: disagrees about version of symbol module_layout
+[   25.431304] provided: disagrees about version of symbol module_layout
+[   25.441054] provided: disagrees about version of symbol module_layout
+[   25.441054] provided: disagrees about version of symbol module_layout
+insmod: can't insert '/home/user/mismatched.ko': invalid module format

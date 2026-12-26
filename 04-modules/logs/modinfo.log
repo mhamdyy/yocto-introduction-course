@@ -1,0 +1,10 @@
+$modinfo ./mismatched.ko 
+filename:       /home/mohamed/linux-work/Iomico/yocto-introduction-course/provided/./mismatched.ko
+description:    Course sample module
+author:         Embedded Linux & Yocto Course
+license:        GPL
+srcversion:     54B3D3B66A0721287DB9376
+depends:        
+name:           provided
+vermagic:       6.18.70-v8+ SMP preempt mod_unload modversions aarch64
+parm:           name:who to greet (charp)
