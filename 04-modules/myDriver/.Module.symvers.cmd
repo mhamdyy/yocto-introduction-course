@@ -1,0 +1,1 @@
+savedcmd_Module.symvers :=  /home/mohamed/linux-work/raspberrypi-kernel/scripts/mod/modpost -M -m -b  -a      -o Module.symvers -n -T modules.order -i /home/mohamed/linux-work/raspberrypi-kernel/Module.symvers -e 

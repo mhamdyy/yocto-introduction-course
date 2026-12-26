@@ -1,0 +1,1 @@
+savedcmd_myDriver.ko := aarch64-linux-ld -r -EL  -maarch64elf -z noexecstack --no-warn-rwx-segments --build-id=sha1  -T /home/mohamed/linux-work/raspberrypi-kernel/scripts/module.lds -o myDriver.ko myDriver.o myDriver.mod.o .module-common.o
