@@ -1,4 +1,4 @@
-obj-m += mydriver.o
+obj-m += myDriver.o
 
 KDIR ?= $(HOME)/linux-work/raspberrypi-kernel/
 
