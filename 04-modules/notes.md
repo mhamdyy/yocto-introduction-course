@@ -32,9 +32,31 @@
             - `sudo depmod -b ../../../../initramfs/ 6.18.68-v8-Mohamed_Custom_Build+`
 
 - **Make it load at boot with, with your name:**
-    - add these lines to init file in initramfs
-modprobe myDriver name="mohamed"
+    - Add these lines to init file in initramfs with passing the parameter to the `modprobe` command as I am using BusyBox rootfs.
+        - `modprobe myDriver name="mohamed"`
+
+- **Now break it on purpose:**
+    - No, the kernel still works, it is expected as oops is not equal to panic so it will continue working.
+    - The line that tells where it died is:
+        - `[   25.783700] pc : crashme_init+0x2c/0xff8 [crashme]`
+    - It is part of the `Call trace` section and it should be read from top to bottom as it represents the call stack where the function at the top is the one that caused the oops.
+    - After the Oops finishes, the kernel adds the D flag. Its internal state may now be corrupted from the Oops, so the kernel can no longer be trusted.
+    - `scripts/faddr2line` and pass to it the path of crashme.ko and `crashme_init+0x2c/0xff8` which will resolve it to the line in the source code.
+    - The parameter that would make the kernel panic with any oops is `CONFIF_PANIC_ON_OOPS` to be `y`. This will make the kernel panics and the system halts.
+    - The product would want to have the `oops=panic` if it is the system is safety critical and the software can not continue working with any corruption in the kernel.
+    - The product would want not to have the `oops=panic` if the system is not safety cirtcal and the software can continue working for networking or logging.
+
+- **Questions you'll be asked afterwards:**
+    - The `CROSS_COMPILE`and `ARCH` should be set accroding to the toolchain installed and architecture on the different board. Also `KDIR` should be set to the kernel path where the `.config`, `Modules.symver` and other build files are prepared for the different board.
+
+    - Debugging the handed .ko file:
+        - `file .ko` to know the architecture of .ko file and check if it matches the target architecture.
+        - `modinfo .ko` to get the `vermagic` field and compare it to the `uname -r` of the target.
+        - `dmesg | tail - n10` after `insmod .ko` command to check the kernel logs to find the exact reason of module loading failure.
+
+    - The module runs inside the kernel-space and it can direct calls its functions. But the programs runs inside the user-space and access the kernel via system calls.
+
+    - The program run in the user-space isolated from the kernel but the module run within the kernel-space as part of the kernel so it can corrupt its memory or cause kernel panic. Module code should be strictly reviewed and all inputs should be validated according to its type and value range and handle all possible failures and errors.
 
 
-it still works
-
+<TODO> checksum of crashme.ko

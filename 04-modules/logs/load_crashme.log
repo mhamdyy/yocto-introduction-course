@@ -50,4 +50,4 @@
 Segmentation fault
 
 <TODO> Needs to read the tainted flag again
-<TODO> reload the module after the kernel panic on Oops
+<TODO> reload the module after the kernel panic on Oops is enabled
