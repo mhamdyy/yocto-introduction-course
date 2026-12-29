@@ -1,4 +1,4 @@
-# insmod /home/user/crashme.ko 
+# insmod /home/user/crashme.ko
 [   25.697549] crashme: crashme init!
 [   25.702276] Unable to handle kernel NULL pointer dereference at virtual address 0000000000000000
 [   25.708498] Mem abort info:
@@ -15,7 +15,7 @@
 [   25.742444] [0000000000000000] pgd=0800000042f3b403, p4d=0800000042f3b403, pud=0800000042f3b403, pmd=0000000000000000
 [   25.756270] Internal error: Oops: 0000000096000046 [#1]  SMP
 [   25.760302] Modules linked in: crashme(O+) myDriver(O)
-[   25.766308] CPU: 0 UID: 0 PID: 58 Comm: insmod Tainted: G           O        6.18.68-v8-Mohamed_Custom_Build+ #1 PREEMPT 
+[   25.766308] CPU: 0 UID: 0 PID: 58 Comm: insmod Tainted: G           O        6.18.68-v8-Mohamed_Custom_Build+ #1 PREEMPT
 [   25.773106] Tainted: [O]=OOT_MODULE
 [   25.775472] Hardware name: linux,dummy-virt (DT)
 [   25.779666] pstate: 60000005 (nZCv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
@@ -45,6 +45,9 @@
 [   25.840402]  el0_svc+0x38/0x120
 [   25.843212]  el0t_64_sync_handler+0xa0/0xe8
 [   25.846077]  el0t_64_sync+0x198/0x1a0
-[   25.848962] Code: 94000017 d2800001 52800542 52800000 (b9000022) 
+[   25.848962] Code: 94000017 d2800001 52800542 52800000 (b9000022)
 [   25.855997] ---[ end trace 0000000000000000 ]---
 Segmentation fault
+
+<TODO> Needs to read the tainted flag again
+<TODO> reload the module after the kernel panic on Oops
