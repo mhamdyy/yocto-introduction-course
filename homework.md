@@ -26,18 +26,30 @@ every submission different.
 
 ## Before you start
 
-- **Your kernel from the kernel homework**, booting, with your marker in `uname -r`.
-- **The kernel source tree you built it from — still built.** Don't delete it.
-- A **serial console** (or `ssh`, if your rootfs has networking).
-- The `.ko` **we provide with this assignment** — you need it for checkpoints 1 and 2. It is attached
-  to the assignment as a prebuilt binary; the source is in [`provided/`](./provided/) if you want to
-  look, but **build nothing from it yet** — checkpoint 1 is about reading a binary you were handed.
+- **Everything from the kernel homework:** the SD card that boots your kernel, the source tree you
+  built it from — **still built** — and the `~/work/rootfs` folder with your kernel's modules in it.
+  Don't have that folder? Make it now, in your kernel tree and with the same `ARCH` and `CROSS_COMPILE`:
+  `make INSTALL_MOD_PATH=~/work/rootfs modules_install`.
+- **[`mkrootfs.sh`](./mkrootfs.sh)**, a script we give you. Your kernel stopped in a panic because it had
+  no root filesystem. You need one now, and building it is the topic of the next lesson, so this script
+  does it for you.
+- A **serial console**.
+- **[`provided/provided.ko`](./provided/provided.ko)**, a module we built for you. You need it for
+  checkpoints 1 and 2. The source is next to it if you want to look, but **build nothing from it yet** —
+  checkpoint 1 is about reading a binary you were handed.
 - 👉 **[Mini-guide: building out-of-tree modules against your kernel](./guide-module-build-env.md)**
-  *(read it first — `KDIR`, `vermagic`, and how to get a file onto the board without a network)*.
+  *(read it first — `KDIR`, `vermagic`, and how to get a shell and your files onto the board)*.
 
 ---
 
 ## The task, as checkpoints
+
+### 0. Get a shell on your board
+
+- Run `mkrootfs.sh`, copy the file it makes to your card, and boot it. The mini-guide §5 has the
+  commands, also for QEMU.
+- ✅ You have a prompt, and `uname -r` ends with **your** marker from the kernel homework.
+- ❓ In the kernel homework the same kernel panicked. What exactly did the new file give it?
 
 ### 1. Inspect the module we gave you 🔍
 
@@ -81,14 +93,16 @@ A module is C with two entry points and some metadata.
 So far you have been loading a file by path, typing the parameter each time. Now make the board do
 it for you.
 
-- Which make target installs an out-of-tree module into the module tree, and which variable tells it
-  the tree is on your **SD card**, not on your host?
+- Which make target installs an out-of-tree module into the module tree, and which variable tells it to
+  use your **`~/work/rootfs`** folder, not your laptop's own `/lib/modules`?
 - One more command must run before the module can be loaded **by name**. Which, and what file does
   it write?
 - Set the parameter in a **config file** so you never type it again. (Careful: the file is read at a
   particular moment — if your change seems to do nothing, that's why.)
 - Make it load **at boot**. How depends on which init your rootfs uses — find out which one you have
   before you go hunting for the file to edit.
+- ⚠️ Your root filesystem is unpacked into RAM at every boot, so change the **folder**, not the running
+  board: edit `~/work/rootfs`, run `mkrootfs.sh` again, copy the file to the card.
 - ✅ **Reboot, touch nothing, and your greeting is already in `dmesg` with your name in it.**
 
 ### 5. Now break it on purpose 💥
@@ -113,7 +127,8 @@ through a pointer you never pointed at anything.
 - ❓ Look at the `Tainted:` field. It has a new flag compared to before. What is it, and what is the
   kernel telling you about how much it now trusts itself?
 - ❓ Your trace shows offsets like `crash_init+0x18/0x28 [crashme]`. How would you turn that offset
-  back into **a line of your source**? (There is a script in the kernel tree for exactly this.)
+  back into **a line of your source**? (There is a script in the kernel tree for exactly this. It needs
+  debug info in your module: `ccflags-y += -g` in the `Makefile`.)
 - 🔥 **Now make it an actual panic.** What you got above probably *isn't* one — the kernel most
   likely killed the offender and carried on. There is a kernel setting whose entire job is to promote
   any such fault into a full, stop-the-world panic. Find it, turn it on, and load the module again.
@@ -123,6 +138,8 @@ through a pointer you never pointed at anything.
 ---
 
 ## What to hand in
+
+Put your files in `04-modules/` on your fork and tag the commit `hw04-modules`.
 
 | # | Deliverable | Why we ask |
 |---|---|---|
@@ -151,17 +168,21 @@ through a pointer you never pointed at anything.
 
 | Symptom | Likely cause |
 |---|---|
-| `insmod: ERROR: … Invalid module format` | Built against a different kernel. **Check `dmesg` for the real reason** |
+| The boot log ends in `Unable to mount root fs` again | U-Boot didn't pass your `rootfs.cpio.gz` to the kernel — check the `booti` line in the mini-guide §5 |
+| The log appears, but no prompt: `unable to open an initial console` | The console is still `serial0`. That prints a log, but it can't run a shell. Use `console=ttyAMA0,115200` |
+| A change is gone after a reboot | You changed the running board. Change `~/work/rootfs`, run `mkrootfs.sh`, copy the file |
+| `insmod: … invalid module format` | Built against a different kernel. **Check `dmesg` for the real reason** |
 | Builds fine, but the `.ko` is x86 | `ARCH` / `CROSS_COMPILE` not set — and `sudo` drops your exported environment |
 | `make: *** No rule to make target 'modules'` | Your `KDIR` is not a configured, built kernel tree |
-| `modprobe: FATAL: Module … not found` | Not installed into `/lib/modules/<release>/`, or the index was never rebuilt |
+| `modprobe: module … not found in modules.dep` | Not installed into `/lib/modules/<release>/`, or the index was never rebuilt |
 | Loads by hand, but not at boot | The autoload file belongs to a different init system than the one you're running |
 | Parameter ignored | The config file is read **when the module loads** — and only by `modprobe`, never by `insmod` |
+| `Invalid ELF header magic` in the log, but the module loads | Normal. Installed modules are compressed (`.ko.xz`). BusyBox hands the file to the kernel as it is, the kernel refuses, and BusyBox unpacks it and tries again |
 | Loads, but nothing in `dmesg` | Look at the whole ring buffer, not just the console — the console loglevel can hide it |
 | `module license 'unspecified' taints kernel` | `MODULE_LICENSE()` is missing |
 | The crash module builds, loads, and… nothing happens | The compiler removed your bug. A store through a pointer it can prove is `NULL` is undefined behaviour, so it may delete it or turn it into a trap — force a real memory access |
 | Crash trace shows `[<ffff…>] ? 0x…` instead of names | Symbols aren't being resolved — check you're reading the console output, not a truncated `dmesg` after the fact |
-| Board now reboot-loops after checkpoint 5 | You autoloaded the crash module (and probably enabled panic-on-fault). Mount the SD card on your host and remove the autoload entry |
+| Board now reboot-loops after checkpoint 5 | You autoloaded the crash module (and probably enabled panic-on-fault). Remove it from `~/work/rootfs`, run `mkrootfs.sh` and copy the file to the card |
 
 > ⚠️ **After any kernel fault the machine is not trustworthy** — memory may already be corrupted.
 > Reboot before you carry on with anything that matters.
@@ -172,20 +193,11 @@ through a pointer you never pointed at anything.
 
 **QEMU is a fully acceptable route** — say which one you took in `notes.md`, you are not penalised.
 
-- **QEMU** on the arm64 kernel from the kernel-homework fallback. Everything applies, including the
-  boot-time load — with one catch worth knowing before it wastes your afternoon: ⚠️ **if your rootfs
-  is BusyBox, its `modprobe` ignores `/etc/modprobe.d/` completely** (`CONFIG_MODPROBE_SMALL`, which
-  is BusyBox's default). Checkpoint 4's config file will silently do nothing and your module will
-  greet `world` instead of you. Pass the parameter on the `modprobe` line instead. Say so in your
-  `notes.md` — it is a right answer, not a failure. Note also that `bcm2711_defconfig` ships with
-  **no virtio block support**
-  (`CONFIG_VIRTIO_BLK` and `CONFIG_VIRTIO_MMIO` are both off), so you cannot simply attach a disk
-  image as your rootfs. Either put the whole rootfs in the **initramfs** and rebuild it when you
-  change the module, or turn those options on and rebuild the kernel. The mini-guide §5e has the
-  commands.
+- **QEMU**, with the same kernel and the same `rootfs.cpio.gz`. Everything applies, including the
+  boot-time load and the crash. The mini-guide §5 has the command.
 - **Natively on your host** — build against `/lib/modules/$(uname -r)/build` and load it on your own
-  machine. You lose the cross-compilation, nothing else. ⚠️ A buggy module can hang *your* machine;
-  use a VM if that matters to you.
+  machine. That is fine for checkpoints 3 and 4. For the others, use QEMU: `provided.ko` is an arm64 file, so your
+  laptop refuses it for that reason alone, and the real panic in checkpoint 5 stops *your* machine.
 
 ---
 

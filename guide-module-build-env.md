@@ -2,8 +2,8 @@
 
 > **Read this before starting the modules homework.** The lesson showed you *what* an out-of-tree
 > build looks like. This guide covers the two things around it that no lesson covered and that eat
-> everyone's time: **pointing kbuild at the right kernel tree**, and **getting the `.ko` onto the
-> board**.
+> everyone's time: **pointing kbuild at the right kernel tree**, and **getting a shell and your `.ko`
+> onto the board**.
 >
 > ⚠️ **Why it matters:** a module is not a normal program. It is only valid for **one exact kernel
 > build**. Get the tree wrong and everything compiles perfectly — and then refuses to load.
@@ -12,8 +12,8 @@
 > **[`system-setup.md`](../system-setup.md)** — the single source of truth for the whole course, and
 > what keeps everyone on the same compiler. Don't substitute whatever your distribution happens to
 > ship; small toolchain differences produce confusing, hard-to-compare failures. **If you are using
-> the course Docker image from that document, everything below already works inside it** — verified,
-> including the QEMU parts.
+> the course Docker image from that document, everything below already works inside it**, including the
+> QEMU parts. Only the SD card (§5) is a job for your laptop: a container can't see it.
 
 ---
 
@@ -178,70 +178,97 @@ modinfo hello.ko              # license, description, author, parm, vermagic, de
 
 ---
 
-## 5. Getting the `.ko` onto the board
+## 5. Getting a shell and your `.ko` onto the board
 
-Your board runs a minimal system — don't assume you have networking or a package manager. Pick
-whichever of these works for you and say which one in your notes.
+Your kernel needs a root filesystem before it can run a shell. Building one is the next lesson, so we
+give you **[`mkrootfs.sh`](./mkrootfs.sh)**. It turns `~/work/rootfs`, the folder your kernel modules are
+already in, into one file. The kernel unpacks that file into RAM at boot and runs `/sbin/init` from it.
+This is called an **initramfs**. No second partition is needed.
 
-**a) Mount the SD card on your host** *(always works, needs a power cycle each time)*
+### Build the file
 
 ```bash
-lsblk                                  # find your card — CHECK THIS
-sudo mount /dev/sdX2 /mnt/root
-sudo cp hello.ko /mnt/root/root/
-sync && sudo umount /mnt/root
+./mkrootfs.sh                  # writes ~/work/rootfs.cpio.gz
 ```
 
-**b) `scp` over the network** *(fastest loop — if the board has an IP)*
+The first run builds BusyBox and takes a minute or two. After that it only packs the folder again.
+
+### Boot it on the Pi
+
+Copy the file to the card, next to your kernel. Do this on your laptop, not in the container; `~/work` is the same
+folder there:
 
 ```bash
-ip addr                                # on the board: do you have an address?
-scp hello.ko root@<board-ip>:/root/
+lsblk                                   # identify the card — CHECK THIS
+sudo mount /dev/sdX1 /mnt/boot
+sudo cp ~/work/rootfs.cpio.gz /mnt/boot/
+sync && sudo umount /mnt/boot
 ```
 
-**c) A USB stick** — plug it into the Pi, `mount /dev/sda1 /mnt`, copy.
+In U-Boot, the first seven lines are the same as in the kernel homework. The last three are new:
 
-**d) Over the serial console** — a last resort, but genuinely useful when nothing else is available:
-base64 the file on the host, paste it into the console, decode on the board. Fine for a few kB;
-painful beyond that.
-
-```bash
-base64 -w0 hello.ko            # host: copy the output
-# board:
-base64 -d > hello.ko           # paste, then Ctrl-D
+```text
+fatload mmc 0:1 ${fdt_addr_r} bcm2711-rpi-4-b.dtb
+fdt addr ${fdt_addr_r}
+fdt resize 8192
+setenv ovaddr 0x04000000
+fatload mmc 0:1 ${ovaddr} overlays/disable-bt.dtbo
+fdt apply ${ovaddr}
+fatload mmc 0:1 ${kernel_addr_r} Image
+fatload mmc 0:1 ${ramdisk_addr_r} rootfs.cpio.gz
+setenv bootargs "console=ttyAMA0,115200 rdinit=/sbin/init"
+booti ${kernel_addr_r} ${ramdisk_addr_r}:${filesize} ${fdt_addr_r}
 ```
 
-**e) Running under QEMU instead of a board** — the fastest dev loop of all, and it is why QEMU is a
-perfectly good way to do this homework. Two options, and the obvious one needs a config change first:
+- **`${ramdisk_addr_r}:${filesize}`** replaces the `-`, which meant "no initramfs". U-Boot sets `filesize`
+  to the size of the last file it loaded, so load `rootfs.cpio.gz` last.
+- **`console=ttyAMA0`, not `serial0`.** `earlycon` with `serial0` only prints. A shell also has to read what
+  you type, and that needs the real driver, `ttyAMA0`.
+- `rdinit=/sbin/init` is the first program the kernel starts.
 
-⚠️ **`bcm2711_defconfig` cannot do 9p/virtfs as shipped.** It builds `CONFIG_NET_9P=m` and
-`CONFIG_9P_FS=m` but **not `CONFIG_NET_9P_VIRTIO`** — only the `FD` transport — so `trans=virtio`
-has no driver behind it. It also has **no `CONFIG_VIRTIO_BLK` or `CONFIG_VIRTIO_MMIO` at all**, so
-you cannot attach a virtio disk either. Enable them in `menuconfig` and rebuild if you want this:
+You will boot many times, so let U-Boot do the typing. Enter this once:
 
-```bash
-# host, on the qemu command line:
--virtfs local,path=$PWD,mount_tag=hw,security_model=none
-# guest:
-mount -t 9p -o trans=virtio hw /mnt
+```text
+setenv ovaddr 0x04000000
+setenv bootargs "console=ttyAMA0,115200 rdinit=/sbin/init"
+setenv bootcmd 'fatload mmc 0:1 ${fdt_addr_r} bcm2711-rpi-4-b.dtb; fdt addr ${fdt_addr_r}; fdt resize 8192; fatload mmc 0:1 ${ovaddr} overlays/disable-bt.dtbo; fdt apply ${ovaddr}; fatload mmc 0:1 ${kernel_addr_r} Image; fatload mmc 0:1 ${ramdisk_addr_r} rootfs.cpio.gz; booti ${kernel_addr_r} ${ramdisk_addr_r}:${filesize} ${fdt_addr_r}'
+saveenv
+boot
 ```
 
-**Simplest thing that works with the stock config:** rebuild your **initramfs** with the new `.ko`
-in it each time. One line, no guest-side drivers needed, and the boot-time load still works because
-your `rcS` / `modules-load.d` runs on every boot:
+From now on the board boots to your shell by itself. Press Enter at
+`Please press Enter to activate this console.`
+
+U-Boot keeps these settings on the card, in the file `uboot.env`. When you want its own defaults back, delete that
+file.
+
+### Boot it in QEMU
 
 ```bash
-cp hello.ko rootfs/root/ && (cd rootfs && find . | cpio -o -H newc | gzip -1) > rootfs.cpio.gz
 qemu-system-aarch64 -M virt -cpu cortex-a72 -m 2048 -nographic \
-  -kernel ~/work/rpi-linux/arch/arm64/boot/Image -initrd rootfs.cpio.gz \
+  -kernel ~/work/rpi-linux/arch/arm64/boot/Image -initrd ~/work/rootfs.cpio.gz \
   -append "console=ttyAMA0 rdinit=/sbin/init"
 ```
 
-> Note `rdinit=/sbin/init`. The kernel looks for **`/init`** in an initramfs; if your rootfs puts
-> init somewhere else you must say so, or you get `VFS: Unable to mount root fs` instead of a boot.
+Quit with **Ctrl-A, then X**.
 
-> **Dev loop tip:** the edit→build→load cycle is where you'll spend the hour. Whichever transfer you
-> pick, make it a one-line script before you start iterating — you will run it a dozen times.
+### Every time you change something
+
+The root filesystem lives in RAM, so whatever you change on the running board is gone after a reboot.
+Change the folder instead, and pack it again:
+
+```bash
+cp hello.ko ~/work/rootfs/root/
+./mkrootfs.sh
+```
+
+Then copy `rootfs.cpio.gz` to the card again, or restart QEMU. On the board your file is in `/root`.
+
+> **Dev loop tip:** the edit→build→load cycle is where you'll spend the hour. Make it a one-line script
+> before you start iterating — you will run it a dozen times. QEMU is the fastest loop: no card to move.
+
+> **One small file, and you don't want to move the card?** Paste it over the serial console. On your
+> laptop: `base64 -w0 hello.ko`. On the board: `base64 -d > hello.ko`, paste, then Ctrl-D.
 
 ---
 

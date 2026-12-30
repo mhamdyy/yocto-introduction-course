@@ -114,7 +114,18 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # ---------------------------------------------------------------------------
-# 3. arm64 cross-compilation toolchain  ->  CROSS_COMPILE=aarch64-linux-gnu-
+# 3. U-Boot build dependencies (Part I)
+#    uuid-dev, libgnutls28-dev — since v2024.10 U-Boot builds its host tool
+#                  mkeficapsule by default, and the tool needs both headers.
+#                  Without them the build stops with "uuid/uuid.h: No such file or
+#                  directory" (or gnutls/gnutls.h) and there is no u-boot.bin.
+# ---------------------------------------------------------------------------
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        uuid-dev libgnutls28-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# ---------------------------------------------------------------------------
+# 4. arm64 cross-compilation toolchain  ->  CROSS_COMPILE=aarch64-linux-gnu-
 #    Pinned by the image, so every student is on the same compiler.
 # ---------------------------------------------------------------------------
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -122,7 +133,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # ---------------------------------------------------------------------------
-# 4. QEMU — for students without a Raspberry Pi 4, and for testing in general.
+# 5. QEMU — for students without a Raspberry Pi 4, and for testing in general.
 #    Comes from stage 1 above, not from apt: the capstone's no-hardware route
 #    needs `-M raspi4b`, which 24.04's QEMU 8.2.2 does not have. See stage 1.
 #    Only the shared libraries the built binary links against are installed
@@ -138,7 +149,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY --from=qemu-build /qemu-out/usr/local /usr/local
 
 # ---------------------------------------------------------------------------
-# 5. Disk-image assembly + device trees.
+# 6. Disk-image assembly + device trees.
 #    The image-assembly mini-guide uses sfdisk/parted to write a partition
 #    table into a file, mkfs.vfat for the boot partition and mtools to copy
 #    into it. Only truncate, losetup, lsblk and mkfs.ext4 are already present.
@@ -160,7 +171,7 @@ ENV LANG=en_US.UTF-8 \
     LC_ALL=en_US.UTF-8
 
 # ---------------------------------------------------------------------------
-# 5. The user.
+# 7. The user.
 #    ubuntu:24.04 already ships a user 'ubuntu' at uid 1000, so a plain
 #    'useradd -u 1000' fails with "UID 1000 is not unique" — which is the uid most
 #    Linux desktop users have. Rename the existing account in that case instead.

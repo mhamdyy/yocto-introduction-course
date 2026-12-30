@@ -1,15 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * provided.c — the module handed out with the Kernel Modules homework.
+ * provided.c — the source of provided.ko, the module you get with the Kernel Modules homework.
  *
- * Checkpoints 1 and 2 are about inspecting and loading a module you did NOT
- * build, and the load has to fail. It is therefore built against a different
- * kernel VERSION (rpi-6.1.y) — not merely a different CONFIG_LOCALVERSION.
- *
- * A LOCALVERSION-only difference would NOT fail: bcm2711_defconfig sets
- * CONFIG_MODVERSIONS=y, and the kernel then ignores the release half of
- * vermagic outright, so such a module loads fine. Verified — see README.md in
- * this directory for the full reasoning and the build recipe.
+ * Read it if you like, but don't build it: checkpoints 1 and 2 are about the binary.
  */
 #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
 

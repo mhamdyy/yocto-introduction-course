@@ -15,19 +15,20 @@ category of "it works on mine" problems from the homework.
 
 ## 1. Option A (recommended) — the course Docker image
 
-Everything below is already inside it: the Yocto build-host packages, the kernel build dependencies,
-the arm64 cross-toolchain and QEMU.
+Everything below is already inside it: the Yocto build-host packages, everything U-Boot and the kernel
+need to build, the arm64 cross-toolchain and QEMU.
 
 ```bash
 # once
-git clone <this repo> && cd <this repo>
+mkdir -p ~/work
+git clone https://github.com/iomico/yocto-introduction-course.git && cd yocto-introduction-course
 docker build --build-arg username=$(id -un) \
              --build-arg uid=$(id -u) \
              --build-arg gid=$(id -g) \
              -t elc:24.04 .
 
 # every time — mount your work directory
-docker run -it --rm -v "$HOME/elc:/home/$(id -un)/work" \
+docker run -it --rm -v "$HOME/work:/home/$(id -un)/work" \
            -w "/home/$(id -un)/work" elc:24.04
 ```
 
@@ -38,17 +39,36 @@ awkward ownership.
 
 > **Keep your work in the mounted directory.** Anything written elsewhere in the container is lost
 > when it exits (`--rm`). Kernel trees are large — mount a host directory with room to spare.
+>
+> Create `~/work` yourself, before the first `docker run`. Otherwise Docker creates it, it belongs to
+> `root`, and you can't write into it.
+
+**What runs where.** A container can't see your SD card or your serial port, so some steps belong on your
+laptop itself, in a normal terminal:
+
+| In the container | On your laptop, not in the container |
+|---|---|
+| Building: U-Boot, the kernel, modules, the root filesystem, disk images | The SD card: `lsblk`, `parted`, `mkfs`, `mount`, `dd` |
+| QEMU | The serial console: `picocom` |
+| | The TFTP server of the U-Boot lab |
+
+`~/work` is the same folder on both sides, so every path in the lessons is right in both places. The laptop
+needs a few tools for its part: `sudo apt-get install -y parted dosfstools picocom`.
+
+Did you start with another folder, for example `~/elc`? Keep it, and make `~/work` a link to it instead of a new
+folder: `ln -s ~/elc ~/work`.
 
 The image is **complete** — you should never need to `apt install` anything inside it. If you do find
 something missing, that is a bug in the image; tell us rather than installing it locally, so that the
 next person doesn't hit it too.
 
-⚠️ **One exception: loop devices.** Building a partitioned disk image (the Part I wrap-up) uses
-`losetup`, and a default container has no loop devices. For that step only:
+⚠️ **One exception: loop devices.** The mini-guide of the Part I wrap-up shows how to fill a disk image by
+hand with `losetup`, and a default container has no loop devices. `mkimage.sh`, the script we give you for the
+homework, doesn't need them. Only if you try the steps by hand:
 
 ```bash
 docker run -it --rm --privileged -v /dev:/dev \
-           -v "$HOME/elc:/home/$(id -un)/work" -w "/home/$(id -un)/work" elc:24.04
+           -v "$HOME/work:/home/$(id -un)/work" -w "/home/$(id -un)/work" elc:24.04
 ```
 
 `--privileged` hands the container real access to your host's devices, so use it only for that step
@@ -77,19 +97,25 @@ sudo apt-get install -y build-essential chrpath cpio debianutils diffstat file f
   unzip wget xz-utils zstd xmlstarlet libssl-dev zlib1g-dev tmux
 ```
 
-**Kernel build dependencies** (Part I) — these are *not* covered by the list above, and every one of
-them is needed:
+**Part I** — the cross-compiler, U-Boot, the kernel, and the SD-card images. These are *not* covered by the
+list above, and every one of them is needed:
 
 ```bash
-sudo apt-get install -y bc kmod libncurses-dev libelf-dev
+sudo apt-get install -y crossbuild-essential-arm64 bc kmod libncurses-dev libelf-dev \
+  uuid-dev libgnutls28-dev curl ca-certificates \
+  fdisk parted dosfstools mtools u-boot-tools device-tree-compiler fakeroot
 ```
 
 | Package | Why |
 |---|---|
+| `crossbuild-essential-arm64` | the compiler for the board, `aarch64-linux-gnu-gcc` (§3) |
 | `bc` | the kernel's own build scripts use it. Not part of `build-essential` |
 | `kmod` | provides **`depmod`**. Without it `make modules_install` prints one easily-missed warning and **still exits 0** — your modules end up on the card unindexed, and `modprobe` cannot find them on the target |
 | `libncurses-dev` | what `menuconfig` is drawn with |
 | `libelf-dev` | needed by parts of the kernel build that touch ELF |
+| `uuid-dev`, `libgnutls28-dev` | U-Boot v2024.10 and newer builds a helper tool that needs them. Without them there is no `u-boot.bin` |
+| `fdisk`, `parted`, `dosfstools`, `mtools`, `fakeroot` | SD-card images, and the root filesystem in one file |
+| `u-boot-tools`, `device-tree-compiler` | `mkimage`, and `dtc` for the device-tree lesson |
 
 **QEMU** — needed only if you have no Raspberry Pi 4 and will take the QEMU route.
 
@@ -157,8 +183,9 @@ aarch64-linux-gnu-gcc --version      # aarch64-linux-gnu-gcc (Ubuntu 13.3.0-...)
 
 > **Using a Bootlin toolchain instead?** The prebuilt toolchains at
 > **https://toolchains.bootlin.com/** work fine, but their **prefix is different** —
-> `aarch64-linux-` rather than `aarch64-linux-gnu-`. Every command in the lessons and homework uses
-> the `aarch64-linux-gnu-` prefix, so you would have to adjust `CROSS_COMPILE` accordingly. If you
+> `aarch64-linux-` rather than `aarch64-linux-gnu-`. The first lesson uses a Bootlin toolchain as its
+> example. The homework and all later lessons use `aarch64-linux-gnu-`, so with Bootlin you have to adjust
+> `CROSS_COMPILE` accordingly. If you
 > are not sure which you have, ask the shell:
 > ```bash
 > ls /usr/bin/*aarch64*gcc; ls <toolchain>/bin/*gcc
@@ -172,11 +199,12 @@ aarch64-linux-gnu-gcc --version      # aarch64-linux-gnu-gcc (Ubuntu 13.3.0-...)
 Run this and expect no `MISSING`:
 
 ```bash
-for c in aarch64-linux-gnu-gcc make bc bison flex depmod cpio rsync python3 \
-         qemu-system-aarch64; do
+for c in aarch64-linux-gnu-gcc make bc bison flex depmod cpio rsync python3 curl git file \
+         sfdisk parted mkfs.vfat mcopy fakeroot dtc qemu-system-aarch64; do
   printf '%-24s %s\n' "$c" "$(command -v $c || echo MISSING)"
 done
-for h in /usr/include/ncurses.h /usr/include/openssl/bio.h /usr/include/libelf.h; do
+for h in /usr/include/ncurses.h /usr/include/openssl/bio.h /usr/include/libelf.h \
+         /usr/include/uuid/uuid.h /usr/include/gnutls/gnutls.h; do
   printf '%-30s %s\n' "$h" "$([ -f "$h" ] && echo ok || echo MISSING)"
 done
 ```
@@ -194,7 +222,8 @@ qemu-system-aarch64 -M help | grep -q raspi4b && echo "raspi4b ok" || echo "rasp
 
 | What | Where |
 |---|---|
-| U-Boot | https://github.com/u-boot/u-boot.git |
+| U-Boot | https://github.com/u-boot/u-boot.git — release **`v2026.10`** |
+| Raspberry Pi firmware | https://github.com/raspberrypi/firmware — `start4.elf`, `fixup4.dat`, the Pi 4 `.dtb` and the overlays |
 | Raspberry Pi kernel | https://github.com/raspberrypi/linux — the `rpi-6.18.y` branch family |
 | Mainline LTS kernel | https://cdn.kernel.org/pub/linux/kernel/v6.x/ |
 
@@ -238,6 +267,7 @@ through. Work down this list before debugging anything else:
 | `flex` / `bison` / `yacc` | `flex`, `bison` |
 | `openssl/bio.h`, `opensslconf.h` | `libssl-dev` |
 | `curses.h`, or `menuconfig` won't open | `libncurses-dev` |
+| `uuid/uuid.h` or `gnutls/gnutls.h` (U-Boot) | `uuid-dev` **and** `libgnutls28-dev`: each one alone only moves the error |
 | `elf.h` / `libelf` | `libelf-dev` |
 | `'make modules_install' requires depmod` | `kmod` — **and note the build still exits 0**, so scroll back and look for it |
 | `aarch64-linux-gnu-gcc: not found` | the cross-toolchain (§3), or you have a different prefix |
