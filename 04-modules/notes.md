@@ -57,6 +57,3 @@
     - The module runs inside the kernel-space and it can direct calls its functions. But the programs runs inside the user-space and access the kernel via system calls.
 
     - The program run in the user-space isolated from the kernel but the module run within the kernel-space as part of the kernel so it can corrupt its memory or cause kernel panic. Module code should be strictly reviewed and all inputs should be validated according to its type and value range and handle all possible failures and errors.
-
-
-<TODO> checksum of crashme.ko
